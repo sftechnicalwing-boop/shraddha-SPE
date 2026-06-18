@@ -1,45 +1,38 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* ==========================================
-   CSS VARIABLES & DESIGN TOKENS
-   ========================================== */
 :root {
-  /* Fonts */
+
   --font-heading: 'Plus Jakarta Sans', sans-serif;
   --font-body: 'Inter', sans-serif;
 
-  /* Colors (Blue & White theme, strictly no gradients) */
-  --color-primary: #0B3C9B;         /* Deep Trustworthy Royal Blue */
-  --color-primary-dark: #072765;    /* Dark Royal Blue for contrast */
-  --color-primary-light: #EBF2FF;   /* Softest brand blue tint */
-  --color-secondary: #2563EB;       /* Action Blue */
-  --color-secondary-hover: #1D4ED8; /* Hover Action Blue */
-  --color-accent: #0EA5E9;          /* Highlighting sky blue */
-  --color-accent-light: #E0F2FE;    /* Soft background sky tint */
-  --color-dark: #0F172A;            /* Slate 900 */
-  --color-text: #334155;            /* Slate 700 */
-  --color-text-muted: #475569;      /* Slate 600 */
-  --color-light: #F8FAFC;           /* Slate 50 */
-  --color-light-alt: #F1F5F9;       /* Slate 100 */
+  --color-primary: #0B3C9B;
+  --color-primary-dark: #072765;
+  --color-primary-light: #EBF2FF;
+  --color-secondary: #2563EB;
+  --color-secondary-hover: #1D4ED8;
+  --color-accent: #0EA5E9;
+  --color-accent-light: #E0F2FE;
+  --color-dark: #0F172A;
+  --color-text: #334155;
+  --color-text-muted: #475569;
+  --color-light: #F8FAFC;
+  --color-light-alt: #F1F5F9;
   --color-white: #FFFFFF;
-  --color-border: #E2E8F0;          /* Slate 200 */
-  --color-success: #10B981;         /* Emerald 500 */
-  --color-success-light: #D1FAE5;   /* Emerald 100 */
-  --color-error: #EF4444;           /* Red 500 */
+  --color-border: #E2E8F0;
+  --color-success: #10B981;
+  --color-success-light: #D1FAE5;
+  --color-error: #EF4444;
 
-  /* Shadows */
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
   --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
   --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
 
-  /* Radius */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --radius-full: 9999px;
 
-  /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-normal: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -47,9 +40,6 @@
   --header-height: 80px;
 }
 
-/* ==========================================
-   CSS RESET & GLOBAL STYLES
-   ========================================== */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -104,9 +94,6 @@ ul, ol {
   list-style: none;
 }
 
-/* ==========================================
-   LAYOUT UTILITIES
-   ========================================== */
 .container {
   width: 100%;
   max-width: 1200px;
@@ -158,7 +145,6 @@ ul, ol {
   color: var(--color-text-muted);
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -205,9 +191,6 @@ ul, ol {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-/* ==========================================
-   STICKY HEADER
-   ========================================== */
 .header {
   position: fixed;
   top: 0;
@@ -235,24 +218,24 @@ ul, ol {
 }
 
 .logo-img {
-  height: 68px; /* Increased from 56px */
+  height: 68px;
   width: auto;
   transition: height var(--transition-fast);
 }
 
 .header-scrolled .logo-img {
-  height: 56px; /* Smoothly shrink the logo when scrolled for a premium feel */
+  height: 56px;
 }
 
 .nav-separator {
-  display: none; /* Hidden since menu items are aligned to the right side */
+  display: none;
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
   gap: 2rem;
-  margin-left: auto; /* Aligns the menu items to the right side */
+  margin-left: auto;
 }
 
 .nav-link {
@@ -289,7 +272,7 @@ ul, ol {
 
 .nav-actions {
   display: block;
-  margin-left: 1.5rem; /* Space between the right-aligned menu and CTA buttons */
+  margin-left: 1.5rem;
 }
 
 .nav-actions .btn {
@@ -298,7 +281,6 @@ ul, ol {
   border-radius: 0;
 }
 
-/* Hamburger */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -318,9 +300,6 @@ ul, ol {
   transition: all var(--transition-fast);
 }
 
-/* ==========================================
-   SECTION 1: HERO SECTION
-   ========================================== */
 .hero {
   padding-top: calc(var(--header-height) + 3.5rem);
   padding-bottom: 3.5rem;
@@ -330,11 +309,9 @@ ul, ol {
   align-items: center;
 }
 
-/* Container max-width: 1400px removed to align with standard 1200px container logo */
-
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr; /* Restored 2-column layout for the new SVG illustration */
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 4rem;
   align-items: center;
 }
@@ -366,7 +343,6 @@ ul, ol {
   margin-bottom: 1rem;
 }
 
-/* SplitText animations CSS */
 .split-char {
   display: inline-block;
   opacity: 0;
@@ -402,7 +378,6 @@ ul, ol {
   margin-left: auto;
 }
 
-/* Floating Spoken English & Course Concept Pills */
 .hero-floating-pill {
   position: absolute;
   z-index: 5;
@@ -425,53 +400,51 @@ ul, ol {
   cursor: default;
 }
 
-/* Individual Pill Positioning & Soft Colors */
 .pill-personalized {
   top: 12%;
   left: 2%;
-  background-color: #E0F2FE; /* Sky 100 (Soft Blue) */
-  color: #0369A1; /* Sky 700 */
-  border: 1.5px solid #BAE6FD; /* Sky 200 */
+  background-color: #E0F2FE;
+  color: #0369A1;
+  border: 1.5px solid #BAE6FD;
   animation: floatPill1 6s ease-in-out infinite;
 }
 
 .pill-practical {
   top: 22%;
   right: 5%;
-  background-color: #DCFCE7; /* Emerald 100 (Soft Green) */
-  color: #15803D; /* Emerald 700 */
-  border: 1.5px solid #BBF7D0; /* Emerald 200 */
+  background-color: #DCFCE7;
+  color: #15803D;
+  border: 1.5px solid #BBF7D0;
   animation: floatPill2 7s ease-in-out infinite;
 }
 
 .pill-purpose {
   bottom: 35%;
   left: -5%;
-  background-color: #F3E8FF; /* Purple 100 (Soft Purple) */
-  color: #6B21A8; /* Purple 700 */
-  border: 1.5px solid #E9D5FF; /* Purple 200 */
+  background-color: #F3E8FF;
+  color: #6B21A8;
+  border: 1.5px solid #E9D5FF;
   animation: floatPill3 6.2s ease-in-out infinite;
 }
 
 .pill-confidence {
   bottom: 22%;
   right: 2%;
-  background-color: #FFE4E6; /* Rose 100 (Soft Rose/Pink) */
-  color: #BE123C; /* Rose 700 */
-  border: 1.5px solid #FECDD3; /* Rose 200 */
+  background-color: #FFE4E6;
+  color: #BE123C;
+  border: 1.5px solid #FECDD3;
   animation: floatPill4 7.5s ease-in-out infinite;
 }
 
 .pill-guidance {
   bottom: 6%;
   left: 22%;
-  background-color: #FEF3C7; /* Amber 100 (Soft Gold/Amber) */
-  color: #B45309; /* Amber 700 */
-  border: 1.5px solid #FDE68A; /* Amber 200 */
+  background-color: #FEF3C7;
+  color: #B45309;
+  border: 1.5px solid #FDE68A;
   animation: floatPill5 6.6s ease-in-out infinite;
 }
 
-/* Float Animations using modern 'translate' */
 @keyframes floatPill1 {
   0%, 100% { translate: 0 0; }
   50% { translate: -4px -10px; }
@@ -497,7 +470,6 @@ ul, ol {
   50% { translate: -4px -12px; }
 }
 
-
 .hero-image-bg {
   display: none;
 }
@@ -519,9 +491,6 @@ ul, ol {
   object-fit: cover;
 }
 
-/* ==========================================
-   SECTION 1.5: STATISTICS SECTION
-   ========================================== */
 .stats-section {
   background-color: var(--color-primary);
   padding: 2.25rem 0;
@@ -592,15 +561,11 @@ ul, ol {
   background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* ==========================================
-   SECTION 2: PRESENT LEVEL
-   ========================================== */
 #journey {
   padding-top: 4.5rem;
   padding-bottom: 4.5rem;
 }
 
-/* Pointer Highlight Component Integration */
 .pointer-highlight {
   position: relative;
   display: inline-block;
@@ -649,7 +614,7 @@ ul, ol {
 
 .journey-card {
   border: 1px solid rgba(15, 23, 42, 0.08);
-  padding: 0; /* No padding on outer card container */
+  padding: 0;
   border-radius: 0;
   box-shadow: 0 10px 32px rgba(34, 42, 53, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(34, 42, 53, 0.04);
   transition: transform 0.1s ease-out, box-shadow var(--transition-fast);
@@ -660,7 +625,6 @@ ul, ol {
   cursor: pointer;
 }
 
-/* Bento Sizing on Desktop screens */
 @media (min-width: 1025px) {
   .journey-card.stage-1 { grid-column: span 2; }
   .journey-card.stage-2 { grid-column: span 1; }
@@ -668,13 +632,11 @@ ul, ol {
   .journey-card.stage-4 { grid-column: span 2; }
 }
 
-/* Card Soft Backgrounds representing learner progression */
 .journey-card.stage-1 { background-color: #F0F9FF; }
 .journey-card.stage-2 { background-color: #EEF2FF; }
 .journey-card.stage-3 { background-color: #FAF5FF; }
 .journey-card.stage-4 { background-color: #FFF1F2; }
 
-/* Wobble Card Inner parallax structures */
 .wobble-card-inner {
   position: relative;
   width: 100%;
@@ -798,7 +760,6 @@ ul, ol {
   box-shadow: var(--shadow-sm);
 }
 
-/* Responsiveness for Journey section */
 @media (max-width: 1024px) {
   .journey-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -835,9 +796,6 @@ ul, ol {
   }
 }
 
-/* ==========================================
-   SECTION 3: FIRST, WE UNDERSTAND YOU
-   ========================================== */
 .understand-table-wrapper {
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
@@ -854,7 +812,7 @@ ul, ol {
   font-size: 0.95rem;
 }
 
-.assessment-table th, 
+.assessment-table th,
 .assessment-table td {
   padding: 1.25rem 2rem;
   border-bottom: 1px solid var(--color-border);
@@ -898,7 +856,6 @@ ul, ol {
   width: 35%;
 }
 
-/* Color badges for assessment areas */
 .area-badge {
   display: inline-block;
   padding: 0.4rem 0.9rem;
@@ -948,9 +905,8 @@ ul, ol {
   border-color: #C7D2FE;
 }
 
-/* Banner under the table */
 .understand-summary-banner {
-  background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.06), transparent 50%), 
+  background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.06), transparent 50%),
               var(--color-light);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -978,11 +934,8 @@ ul, ol {
   color: var(--color-secondary);
 }
 
-/* ==========================================
-   SECTION 4: BENTO GRID METHODOLOGY
-   ========================================== */
 #methodology {
-  padding: 3.5rem 0; /* Tighter padding for a more compact methodology section */
+  padding: 3.5rem 0;
 }
 
 .methodology-grid {
@@ -997,18 +950,18 @@ ul, ol {
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start; /* Changed from space-between to resolve awkward spacing gap */
+  justify-content: flex-start;
   gap: 1.25rem;
   transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
-  border: 1px solid var(--color-border); /* Subtle brand border */
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-  background-color: var(--color-white); /* Premium clean white card background */
+  background-color: var(--color-white);
 }
 
 .methodology-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: var(--color-secondary); /* Brand color highlight on hover */
+  border-color: var(--color-secondary);
 }
 
 .methodology-card-header {
@@ -1027,8 +980,8 @@ ul, ol {
   letter-spacing: 0.05em;
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-primary-light); /* Soft Brand Blue Tint background */
-  color: var(--color-primary); /* Deep Brand Royal Blue text */
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
 }
 
 .methodology-card h3 {
@@ -1036,16 +989,15 @@ ul, ol {
   font-size: 1.35rem;
   font-weight: 800;
   line-height: 1.3;
-  color: var(--color-dark); /* Dark slate for high contrast */
+  color: var(--color-dark);
 }
 
 .methodology-desc {
   font-size: 0.88rem;
   line-height: 1.6;
-  color: var(--color-text); /* Standard body text color */
+  color: var(--color-text);
 }
 
-/* Scenarios Grid List inside methodology card 1 */
 .methodology-list {
   list-style: none;
   display: flex;
@@ -1067,19 +1019,14 @@ ul, ol {
   content: "•";
   position: absolute;
   left: 0;
-  color: var(--color-secondary); /* Bullet point using Action Blue */
+  color: var(--color-secondary);
   font-weight: bold;
 }
 
-/* Color classes deleted - styling shifted to standard methodology-card class */
-
-/* Section Anchor Scroll Offset for Sticky Header */
 section {
   scroll-margin-top: calc(var(--header-height) + 1.5rem);
 }
 
-
-/* Accordion Styling (Misconceptions) */
 .misconceptions-accordion {
   display: flex;
   flex-direction: column;
@@ -1170,7 +1117,6 @@ section {
   line-height: 1.5;
 }
 
-/* Grammar Scenarios Grid & Cards */
 .grammar-scenarios-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1209,7 +1155,6 @@ section {
   grid-template-columns: 1.1fr 0.9fr;
 }
 
-/* Confidence timeline on Right side */
 .confidence-vertical-timeline {
   display: flex;
   flex-direction: column;
@@ -1252,7 +1197,6 @@ section {
   line-height: 1.45;
 }
 
-/* Media Queries for Methodology Cards Responsiveness */
 @media (max-width: 992px) {
   .methodology-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1265,15 +1209,13 @@ section {
     gap: 1.25rem;
   }
   .methodology-card {
-    padding: 1.5rem; /* Slightly smaller padding on mobile devices */
+    padding: 1.5rem;
   }
   .methodology-list {
     gap: 0.5rem;
   }
 }
-/* ==========================================
-   SECTION 5: SPECIAL COURSES (Expanding Cards)
-   ========================================== */
+
 .expanding-cards-container {
   width: 100%;
 }
@@ -1318,7 +1260,7 @@ section {
   height: 100%;
   object-fit: cover;
   transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  opacity: 0; /* Hidden when card is collapsed to avoid giant/dirty stretched layout */
+  opacity: 0;
   filter: grayscale(100%);
   pointer-events: none;
 }
@@ -1422,9 +1364,6 @@ section {
   line-height: 1.5;
 }
 
-/* ==========================================
-   SECTION 6: TRAINING PATH (3D Carousel Style)
-   ========================================== */
 .path-3d-container {
   width: 100%;
   max-width: 1100px;
@@ -1517,7 +1456,6 @@ section {
   line-height: 1.5;
 }
 
-/* 3D Stack Classes based on feature-carousel.tsx */
 .path-step-card.active {
   opacity: 1;
   visibility: visible;
@@ -1546,7 +1484,6 @@ section {
   filter: blur(2px);
 }
 
-/* Navigation Buttons */
 .path-carousel-btn {
   width: 48px;
   height: 48px;
@@ -1576,7 +1513,6 @@ section {
   cursor: not-allowed;
 }
 
-/* Pagination Dots */
 .path-dots {
   display: flex;
   gap: 0.75rem;
@@ -1600,9 +1536,6 @@ section {
   box-shadow: 0 0 8px rgba(11, 60, 155, 0.4);
 }
 
-/* ==========================================
-   SECTION 7: BENEFITS OF ENGLISH (Life Skill - Spotlight Grid)
-   ========================================== */
 .benefits-spotlight-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1630,7 +1563,6 @@ section {
   transform: translateY(-3px);
 }
 
-/* Mouse-responsive spotlight radial glow (only blue suitable for the web, no gradients, etc.) */
 .spotlight-card::before {
   content: '';
   position: absolute;
@@ -1651,7 +1583,6 @@ section {
   z-index: 2;
 }
 
-/* Glass Icon buttons in Benefits Section */
 .glass-icon-btn {
   background-color: transparent;
   outline: none;
@@ -1713,7 +1644,6 @@ section {
   height: 24px;
 }
 
-/* Hover bindings linked to the card hover state */
 .spotlight-card:hover .glass-icon-btn .icon-btn__back {
   transform: rotate(25deg) translate3d(-4px, -4px, 4px);
 }
@@ -1725,7 +1655,6 @@ section {
   color: var(--color-secondary);
 }
 
-/* Background Colors (No neon gradients, using brand blues and slate/accents) */
 .glass-icon-btn .bg-blue { background-color: var(--color-primary); }
 .glass-icon-btn .bg-purple { background-color: var(--color-secondary); }
 .glass-icon-btn .bg-indigo { background-color: var(--color-accent); }
@@ -1746,11 +1675,8 @@ section {
   line-height: 1.5;
 }
 
-/* ==========================================
-   SECTION 8: JOIN US / FINAL CALL TO ACTION
-   ========================================== */
 .final-cta {
-  background-color: var(--color-primary); /* Solid trustworthy brand blue */
+  background-color: var(--color-primary);
   color: var(--color-white);
   padding: 5rem 0;
   text-align: center;
@@ -1775,7 +1701,7 @@ section {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-accent-light); /* Soft sky blue color for text */
+  color: var(--color-accent-light);
   margin-bottom: 0.75rem;
 }
 
@@ -1790,7 +1716,7 @@ section {
 
 .final-cta-desc {
   font-size: 1.05rem;
-  color: rgba(255, 255, 255, 0.85); /* Clean high-contrast text description */
+  color: rgba(255, 255, 255, 0.85);
   margin-bottom: 2rem;
   line-height: 1.6;
   max-width: 600px;
@@ -1840,14 +1766,11 @@ section {
   height: 18px;
 }
 
-/* ==========================================
-   FOOTER
-   ========================================== */
 .footer {
-  background-color: var(--color-light-alt); /* Light Slate Grey */
-  color: var(--color-text-muted); /* Dark text for contrast */
+  background-color: var(--color-light-alt);
+  color: var(--color-text-muted);
   padding: 3rem 0 1.5rem 0;
-  border-top: 1px solid var(--color-border); /* Soft grey border */
+  border-top: 1px solid var(--color-border);
 }
 
 .footer-grid {
@@ -1881,7 +1804,7 @@ section {
 }
 
 .footer-heading {
-  color: var(--color-dark); /* Deep slate headings */
+  color: var(--color-dark);
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
@@ -1899,7 +1822,7 @@ section {
 }
 
 .footer-link:hover {
-  color: var(--color-primary); /* Royal blue link hover color */
+  color: var(--color-primary);
 }
 
 .footer-contact-item {
@@ -1919,7 +1842,7 @@ section {
 }
 
 .footer-bottom {
-  border-top: 1px solid var(--color-border); /* Soft grey border */
+  border-top: 1px solid var(--color-border);
   padding-top: 2rem;
   display: flex;
   justify-content: space-between;
@@ -1937,9 +1860,6 @@ section {
   margin-bottom: 1.25rem;
 }
 
-/* ==========================================
-   MODAL POPUP
-   ========================================== */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -2010,7 +1930,6 @@ section {
   color: var(--color-text-muted);
 }
 
-/* Form inputs */
 .form-group {
   margin-bottom: 1.25rem;
 }
@@ -2056,9 +1975,6 @@ section {
   margin-top: 1rem;
 }
 
-/* ==========================================
-   SCROLL REVEAL UTILITIES
-   ========================================== */
 .reveal {
   opacity: 0;
   transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2081,9 +1997,6 @@ section {
   transform: translate(0);
 }
 
-/* ==========================================
-   ANIMATIONS & KEYFRAMES
-   ========================================== */
 @keyframes pulse {
   0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
   70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
@@ -2114,11 +2027,108 @@ section {
   to { transform: translateY(0); opacity: 1; }
 }
 
-/* ==========================================
-   RESPONSIVE MEDIA QUERIES (Breakpoints)
-   ========================================== */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+  align-items: start;
+}
 
-/* Laptops & Tablets (1024px) */
+.testimonial-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2.25rem 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.avatar-blue { background-color: var(--color-primary); }
+.avatar-green { background-color: var(--color-success); }
+.avatar-purple { background-color: #8B5CF6; }
+
+.testimonial-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.testimonial-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-role {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.testimonial-quote-icon {
+  margin-left: auto;
+  color: var(--color-primary-light);
+  opacity: 0.35;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.testimonial-quote-icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.testimonial-card:hover .testimonial-quote-icon {
+  opacity: 0.7;
+  transform: scale(1.1);
+  color: var(--color-secondary);
+}
+
+.testimonial-text {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  text-align: left;
+  font-style: italic;
+  margin: 0;
+}
+
 @media (max-width: 1024px) {
   .hero-title {
     font-size: 1.95rem;
@@ -2159,19 +2169,24 @@ section {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 2.5rem auto 0 auto;
+    gap: 1.5rem;
+  }
 }
 
-/* Tablets (Portrait) & Small Laptops (992px) */
 @media (max-width: 992px) {
-  /* Sticky header mobile styles */
+
   .nav-separator {
     display: none;
   }
-  
+
   .hamburger {
     display: flex;
   }
-  
+
   .nav-menu {
     position: fixed;
     top: var(--header-height);
@@ -2180,29 +2195,28 @@ section {
     height: calc(100vh - var(--header-height));
     background-color: var(--color-white);
     flex-direction: column;
-    align-items: flex-end; /* Align menu items to the right side */
-    padding: 3rem 2.5rem; /* Increased horizontal padding for a polished right-aligned look */
+    align-items: flex-end;
+    padding: 3rem 2.5rem;
     gap: 2rem;
     transition: left var(--transition-normal);
     border-top: 1px solid var(--color-border);
     box-shadow: var(--shadow-lg);
     overflow-y: auto;
   }
-  
+
   .nav-menu.open {
     left: 0;
   }
-  
+
   .nav-menu-mobile-cta {
     display: inline-flex;
     width: 100%;
   }
-  
+
   .nav-actions {
     display: none;
   }
-  
-  /* Hamburger toggled state */
+
   .hamburger.open span:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
   }
@@ -2213,7 +2227,6 @@ section {
     transform: translateY(-8px) rotate(-45deg);
   }
 
-  /* Expanding cards mobile vertical display */
   .expanding-cards {
     flex-direction: column;
     height: 850px;
@@ -2252,7 +2265,6 @@ section {
     margin-bottom: 1.25rem;
   }
 
-  /* Stats Section responsive */
   .stats-grid {
     gap: 1rem;
   }
@@ -2271,7 +2283,6 @@ section {
   }
 }
 
-/* Mobile Devices (768px) */
 @media (max-width: 768px) {
   .section {
     padding-top: 2.5rem;
@@ -2287,7 +2298,7 @@ section {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 3.5rem;
-    text-align: left; /* Align with the left logo on mobile */
+    text-align: left;
   }
   .hero-desc {
     margin-left: auto;
@@ -2341,16 +2352,15 @@ section {
     left: 25%;
   }
 
-
   .understand-table-wrapper {
     box-shadow: var(--shadow-md);
   }
 
-  .assessment-table, 
-  .assessment-table thead, 
-  .assessment-table tbody, 
-  .assessment-table th, 
-  .assessment-table td, 
+  .assessment-table,
+  .assessment-table thead,
+  .assessment-table tbody,
+  .assessment-table th,
+  .assessment-table td,
   .assessment-table tr {
     display: block;
   }
@@ -2395,7 +2405,7 @@ section {
     font-family: var(--font-heading);
     font-size: 0.85rem;
   }
-  
+
   .understand-summary-banner {
     flex-direction: column;
     align-items: stretch;
@@ -2403,8 +2413,7 @@ section {
     padding: 2rem 1.5rem;
     gap: 1.5rem;
   }
-  
-  /* Stepper mobile vertical track */
+
   .path-3d-container {
     padding: 1rem 0;
   }
@@ -2495,7 +2504,6 @@ section {
     gap: 0;
   }
 
-  /* Stats Section mobile stack */
   .stats-grid {
     flex-direction: column;
     gap: 2rem;
@@ -2511,7 +2519,6 @@ section {
   }
 }
 
-/* Extra Small Mobile Devices (480px and under, like 320px/375px) */
 @media (max-width: 480px) {
   .container {
     padding-left: 1rem;

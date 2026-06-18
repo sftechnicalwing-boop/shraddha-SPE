@@ -1,21 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ==========================================
-  // 1. STICKY HEADER & ACTIVE NAV LINK
-  // ==========================================
   const header = document.getElementById('header');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section');
 
   const handleScroll = () => {
-    // Sticky Header
+
     if (window.scrollY > 50) {
       header.classList.add('header-scrolled');
     } else {
       header.classList.remove('header-scrolled');
     }
 
-    // Active Section Link Highlight
     let current = '';
     sections.forEach(section => {
       const sectionTop = section.offsetTop;
@@ -34,11 +30,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   window.addEventListener('scroll', handleScroll);
-  handleScroll(); // Trigger initial scroll check
+  handleScroll();
 
-  // ==========================================
-  // 2. MOBILE MENU HAMBURGER TOGGLE
-  // ==========================================
   const hamburger = document.getElementById('hamburger-toggle');
   const navMenu = document.getElementById('nav-menu');
 
@@ -49,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
       hamburger.setAttribute('aria-expanded', isOpen);
     });
 
-    // Close menu when clicking a link
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('open');
@@ -59,24 +51,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 3. GSAP SPLITTEXT REVEAL ANIMATION (Hero Title)
-  // ==========================================
   const animatedTitle = document.getElementById('hero-animated-title');
-  
+
   if (animatedTitle && typeof gsap !== 'undefined') {
-    // Custom SplitText into spans safely
+
     const originalText = animatedTitle.textContent.trim();
     animatedTitle.innerHTML = '';
-    
-    // Split into words, then characters
+
     const words = originalText.split(/\s+/);
     words.forEach((wordText, wIdx) => {
       const wordSpan = document.createElement('span');
       wordSpan.className = 'word-wrapper';
       wordSpan.style.display = 'inline-block';
       wordSpan.style.whiteSpace = 'nowrap';
-      
+
       const characters = wordText.split('');
       characters.forEach(char => {
         const charSpan = document.createElement('span');
@@ -84,20 +72,19 @@ document.addEventListener('DOMContentLoaded', () => {
         charSpan.textContent = char;
         wordSpan.appendChild(charSpan);
       });
-      
+
       animatedTitle.appendChild(wordSpan);
       if (wIdx < words.length - 1) {
         animatedTitle.appendChild(document.createTextNode(' '));
       }
     });
 
-    // Animate letters using GSAP
-    gsap.fromTo('.split-char', 
+    gsap.fromTo('.split-char',
       { opacity: 0, y: 30 },
-      { 
-        opacity: 1, 
-        y: 0, 
-        duration: 0.6, 
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
         ease: 'power3.out',
         stagger: 0.03,
         delay: 0.2
@@ -105,25 +92,21 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   }
 
-  // ==========================================
-  // 4. INTERACTION REVEAL OBSERVER & STATS COUNTER
-  // ==========================================
   const revealElements = document.querySelectorAll('.reveal');
 
   const animateStatsNumbers = () => {
     const counters = document.querySelectorAll('.stat-count');
     counters.forEach(counter => {
       const target = +counter.getAttribute('data-target');
-      const duration = 2000; // 2 seconds duration
+      const duration = 2000;
       const startTime = performance.now();
 
       const updateCount = (currentTime) => {
         const elapsedTime = currentTime - startTime;
         const progress = Math.min(elapsedTime / duration, 1);
-        
-        // Easing: easeOutQuad
+
         const easeProgress = progress * (2 - progress);
-        
+
         const currentValue = Math.floor(easeProgress * target);
         counter.textContent = currentValue;
 
@@ -143,12 +126,12 @@ document.addEventListener('DOMContentLoaded', () => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          
+
           if (entry.target.id === 'stats') {
             animateStatsNumbers();
           }
-          
-          observer.unobserve(entry.target); // Animate once
+
+          observer.unobserve(entry.target);
         }
       });
     }, {
@@ -162,9 +145,6 @@ document.addEventListener('DOMContentLoaded', () => {
     animateStatsNumbers();
   }
 
-  // ==========================================
-  // 6. MISCONCEPTIONS ACCORDION
-  // ==========================================
   const accordionHeaders = document.querySelectorAll('.accordion-header');
 
   accordionHeaders.forEach(header => {
@@ -173,13 +153,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const body = header.nextElementSibling;
       const isActive = item.classList.contains('active');
 
-      // Close all accordions
       document.querySelectorAll('.accordion-item').forEach(accItem => {
         accItem.classList.remove('active');
         accItem.querySelector('.accordion-body').style.maxHeight = null;
       });
 
-      // Open clicked accordion if it wasn't active
       if (!isActive) {
         item.classList.add('active');
         body.style.maxHeight = body.scrollHeight + 'px';
@@ -187,14 +165,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Trigger click on first accordion header to open it by default
   if (accordionHeaders.length > 0) {
     accordionHeaders[0].click();
   }
 
-  // ==========================================
-  // 8. SPECIAL COURSES (Expanding Cards Interactivity)
-  // ==========================================
   const expandingCards = document.querySelectorAll('.expanding-card');
 
   expandingCards.forEach(card => {
@@ -208,14 +182,11 @@ document.addEventListener('DOMContentLoaded', () => {
     card.addEventListener('focus', triggerCard);
   });
 
-  // ==========================================
-  // 9. TRAINING PATH (3D Content Card Carousel)
-  // ==========================================
   const stepCards = document.querySelectorAll('.path-step-card');
   const prevBtn = document.getElementById('path-prev-btn');
   const nextBtn = document.getElementById('path-next-btn');
   const paginationDots = document.querySelectorAll('.path-dot');
-  
+
   if (stepCards.length > 0) {
     let currentStep = 0;
     const totalSteps = stepCards.length;
@@ -223,11 +194,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const updatePath = (stepIndex) => {
       currentStep = stepIndex;
 
-      // Update 3D card classes (active, left, right)
       stepCards.forEach((card, idx) => {
         card.classList.remove('active', 'left', 'right');
-        
-        // Compute relative pos circular-style like in feature-carousel.tsx
+
         const offset = idx - currentStep;
         let pos = (offset + totalSteps) % totalSteps;
         if (pos > Math.floor(totalSteps / 2)) {
@@ -243,17 +212,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Update pagination dots active state
       paginationDots.forEach((dot, idx) => {
         dot.classList.toggle('active', idx === currentStep);
       });
 
-      // Update navigation button states
       if (prevBtn) prevBtn.disabled = currentStep === 0;
       if (nextBtn) nextBtn.disabled = currentStep === totalSteps - 1;
     };
 
-    // Attach click listeners to dots
     paginationDots.forEach(dot => {
       dot.addEventListener('click', () => {
         const step = parseInt(dot.getAttribute('data-step'), 10);
@@ -261,7 +227,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Next button click listener
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         if (currentStep < totalSteps - 1) {
@@ -270,7 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Prev button click listener
     if (prevBtn) {
       prevBtn.addEventListener('click', () => {
         if (currentStep > 0) {
@@ -279,13 +243,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Initialize carousel path progress
     updatePath(0);
   }
 
-  // ==========================================
-  // 10. MODAL DIALOG CONTROLLERS (Book Assessment)
-  // ==========================================
   const applyModal = document.getElementById('apply-modal');
   const successModal = document.getElementById('success-modal');
   const openModalBtns = document.querySelectorAll('.open-apply-modal');
@@ -294,25 +254,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const successOkBtn = document.getElementById('btn-success-ok');
   const applyForm = document.getElementById('apply-form');
 
-  // Open Apply Modal
   openModalBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       applyModal.classList.add('open');
-      document.body.style.overflow = 'hidden'; // Lock background scroll
+      document.body.style.overflow = 'hidden';
     });
   });
 
-  // Close Apply Modal
   const closeApply = () => {
     applyModal.classList.remove('open');
     document.body.style.overflow = '';
   };
-  
+
   if (closeModalBtn) {
     closeModalBtn.addEventListener('click', closeApply);
   }
 
-  // Close modal clicking overlay
   window.addEventListener('click', (e) => {
     if (e.target === applyModal) {
       closeApply();
@@ -323,7 +280,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Handle Form Submission
   if (applyForm) {
     applyForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -334,7 +290,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const occupationSelect = document.getElementById('apply-occupation');
       const courseSelect = document.getElementById('apply-course');
 
-      // Validation
       let isValid = true;
       const inputs = [nameInput, phoneInput, emailInput, occupationSelect, courseSelect];
 
@@ -347,26 +302,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Special phone validation (10 digits)
       if (phoneInput.value && !/^\d{10}$/.test(phoneInput.value.replace(/[^0-9]/g, ''))) {
         phoneInput.classList.add('error');
         isValid = false;
       }
 
       if (isValid) {
-        // Close registration modal
+
         closeApply();
-        
-        // Open success modal
+
         successModal.classList.add('open');
         document.body.style.overflow = 'hidden';
 
-        // Reset form
         applyForm.reset();
       }
     });
 
-    // Remove error border on input inputting
     applyForm.querySelectorAll('.form-input').forEach(input => {
       input.addEventListener('input', () => {
         input.classList.remove('error');
@@ -377,7 +328,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Close success modal button
   const closeSuccess = () => {
     successModal.classList.remove('open');
     document.body.style.overflow = '';
@@ -391,9 +341,6 @@ document.addEventListener('DOMContentLoaded', () => {
     successOkBtn.addEventListener('click', closeSuccess);
   }
 
-  // ==========================================
-  // 11. SPOTLIGHT CARDS MOUSE TRACKER
-  // ==========================================
   const spotlightCards = document.querySelectorAll('.spotlight-card');
   spotlightCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
@@ -405,20 +352,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-
-  // ==========================================
-  // 13. POINTER HIGHLIGHT ANIMATION (Present Level Section Header)
-  // ==========================================
   const pointerHighlights = document.querySelectorAll('.pointer-highlight');
   if (pointerHighlights.length > 0 && typeof gsap !== 'undefined') {
     if (typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
     }
-    
+
     pointerHighlights.forEach(ph => {
       const rect = ph.querySelector('.pointer-highlight-rect');
       const cursor = ph.querySelector('.pointer-highlight-cursor');
-      
+
       if (rect && cursor) {
         gsap.timeline({
           scrollTrigger: {
@@ -446,9 +389,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ==========================================
-  // 14. WOBBLE CARD MOUSE PHYSICS (Present Level Section)
-  // ==========================================
   const wobbleCards = document.querySelectorAll('.wobble-card');
   wobbleCards.forEach(card => {
     const inner = card.querySelector('.wobble-card-inner');
@@ -458,7 +398,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const rect = card.getBoundingClientRect();
       const x = (e.clientX - (rect.left + rect.width / 2)) / 20;
       const y = (e.clientY - (rect.top + rect.height / 2)) / 20;
-      
+
       card.style.transform = `translate3d(${x}px, ${y}px, 0) scale3d(1, 1, 1)`;
       inner.style.transform = `translate3d(${-x}px, ${-y}px, 0) scale3d(1.03, 1.03, 1)`;
     });
